@@ -7,7 +7,7 @@ import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import './dashboard.css';
 export default function App() {
-  return <BrowserRouter><AuthProvider><Routes>
+  return <BrowserRouter basename={import.meta.env.BASE_URL}><AuthProvider><Routes>
     <Route path="/" element={<ProtectedRoute guestOnly><LoginPage/></ProtectedRoute>}/>
     <Route path="/login" element={<ProtectedRoute guestOnly><LoginPage/></ProtectedRoute>}/>
     <Route path="/dashboard" element={<ProtectedRoute><DashboardPage/></ProtectedRoute>}>
