@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #414141; font-family: Arial, sans-serif; }
+button { cursor: pointer; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid #2675c9; outline-offset: 2px; }
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px 16px 20px;
+}
+
+.login {
+  width: 330px;
+  max-width: 100%;
+  min-height: 548px;
+}
+
+.login-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 200px;
+  height: 94px;
+  margin: 0 auto;
+  color: #1b5d95;
+  line-height: 1;
+}
+
+.login-logo-sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #f8bd00;
+  font-size: 31px;
+}
+
+.login-logo-initial {
+  position: absolute;
+  top: 19px;
+  left: 11px;
+  color: #1b5d95;
+  font-family: Georgia, serif;
+  font-size: 50px;
+}
+
+.login-logo strong {
+  margin-left: 23px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+.login-logo-subtitle {
+  width: 91%;
+  margin: 2px 0 0 18px;
+  padding-top: 3px;
+  border-top: 2px solid #e89449;
+  color: #c52d48;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-align: center;
+}
+
+.login-logo-tagline {
+  margin: 3px 0 1px 18px;
+  color: #555;
+  font-family: Georgia, serif;
+  font-size: 8px;
+}
+
+.login-form h1 {
+  margin: 10px 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.login-form { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.login-credentials {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form input,
+.login-form select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  background: #fff;
+  color: #555;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.login-credentials input:first-child { border-radius: 4px 4px 0 0; }
+.login-credentials input:last-child { border-radius: 0 0 4px 4px; }
+.login-form input::placeholder { color: #999; opacity: 1; }
+
+.login-form select {
+  height: 41px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+
+.login-form .challenge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 150px;
+  height: 50px;
+  margin: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(105deg, #dfd4a7 0%, #f0b1cc 44%, #e9a2d0 100%);
+  color: #111;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.login-form .challenge > span { white-space: nowrap; }
+.login-form .challenge span span { display: inline-block; margin-right: 5px; }
+
+.login-form .challenge button {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, .45);
+  color: #333;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.login-form > input[aria-label="Demo code"] { margin: 0; }
+
+.sign-in {
+  width: 100%;
+  height: 45px;
+  margin-top: 21px;
+  border: 1px solid #2e6da4;
+  border-radius: 6px;
+  background: #337ab7;
+  color: #fff;
+  font-size: 18px;
+}
+
+.sign-in:hover { background: #286090; }
+
+.links {
+  margin-top: 22px;
+  color: #337ab7;
+  font-size: 14px;
+  text-align: center;
+}
+
+.links button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.links button:hover { text-decoration: underline; }
+.notice { margin: 14px 0 0; font-size: 14px; text-align: center; }
+
+.login-footer {
+  width: 720px;
+  max-width: 80vw;
+  margin: 25px auto 0;
+  color: #337ab7;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .login-page { padding-top: 15px; }
+  .login-footer { width: 100%; text-align: center; }
+}

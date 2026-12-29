@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branch Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:12px "Trebuchet MS","Segoe UI",sans-serif;min-width:1366px;height:100vh;min-height:500px;display:flex;flex-direction:column;overflow-y:hidden}
+nav{display:flex;gap:24px;padding-left:39px;height:36px;flex:none;align-items:center;white-space:nowrap;background:linear-gradient(#17a0bb,#06687f)}
+nav a{color:#fff;font-weight:bold;font-size:12px;text-decoration:none}
+.info{position:relative;height:21px;flex:none;border-top:1px solid #888}
+.info>*{position:absolute;top:2px;line-height:16px;white-space:nowrap}
+.info label{text-align:right}
+.info input{height:17px;top:1px;padding:0 2px;font:11px "Trebuchet MS",sans-serif;border:1px solid #000;border-radius:0}
+.info b{color:#e0139c}
+#client{left:65px;width:80px}
+#help{left:149px;top:1px;width:18px;height:18px;padding:0;border:0;background:#eef;color:#06708c;font:bold 12px "Trebuchet MS",sans-serif}
+#from{left:218px;width:69px}#to{left:299px;width:69px}
+#who{left:378px;width:397px;display:flex;gap:4px}
+#who>b:first-of-type{overflow:hidden;text-overflow:ellipsis;margin-right:6px}
+#excel{right:0;top:0;height:20px;width:38px;padding:0;color:#056;background:#e4f4fa;border:1px solid #cde;font:bold 11px "Trebuchet MS",sans-serif;cursor:pointer}
+.tabs{display:flex;gap:2px;padding-left:3px;height:19px;flex:none}
+.tabs span{flex:none;border:1px solid #2a7;color:#070;font-weight:bold;font-size:11px;text-align:center;line-height:17px}
+.tabs .on{color:#00c;border-color:#228}
+.bo{display:grid;flex:none;grid-template-columns:158px 17px 397px 86px 17px 432px 156px 17px 1fr;height:28px;align-content:start;font-size:11px;color:#008}
+.bo>*{height:18px;line-height:17px;padding-left:3px;border-right:1px solid #ccd;border-bottom:1px solid #ccd;white-space:nowrap;overflow:hidden}
+select{appearance:none;border:0;padding:0;background:transparent;color:#008;font:11px "Trebuchet MS",sans-serif;vertical-align:top;line-height:17px}
+.frame{flex:1;border-left:1px solid #555;margin-left:1px;margin-bottom:6px;min-height:0}
+.scroll{height:222px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#888 #eee}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;color:#006}
+th,td{border:1px solid #dde;height:15px;padding:0 1px;text-align:right;white-space:nowrap;overflow:hidden;line-height:12px}
+th{background:#dfd;color:#070}
+td:nth-child(1),th:nth-child(1),td:nth-child(3),th:nth-child(3){text-align:center}
+td:nth-child(2),th:nth-child(2){text-align:left;padding-left:10px}
+tbody tr:nth-child(even){background:#fecbb0}
+tfoot td{position:sticky;bottom:0;background:#cfe;color:#070}
+tfoot td#asOn{text-align:center;padding:0}
+tfoot td#totalValue{text-align:right}
+footer{flex:none;background:#ccc;height:22px;position:relative;font-size:12px;color:#333}
+footer>*{position:absolute;top:0;line-height:22px;white-space:nowrap;font-style:normal}
+footer i{color:#d0144c;font-weight:bold}
+footer u{text-underline-offset:2px}
+#company{left:498px;font-size:17px;color:#555}
+#goto{right:17px}#goto input{width:54px;height:19px;margin-left:2px;vertical-align:middle;border:1px solid #333}
+</style></head><body>
+<nav></nav>
+<div class="info"><label style="left:23px">Client :</label> <input id="client"><button id="help">?</button><label style="left:184px">Date :</label><input id="from"><span style="left:291px">-</span><input id="to"><div id="who"><span>Name :</span><b id="name"></b><span>Branch :</span><b id="branch"></b></div><span style="left:783px">Family :</span><b id="family" style="left:829px"></b><span style="left:989px">Group :</span><b id="group" style="left:1033px"></b><button id="excel">Excel</button></div>
+<div class="tabs"></div>
+<div class="bo"><div>Bo Id</div><div>:</div><div><select><option id="boId"></option></select></div><div>Bo Name</div><div>:</div><div id="boName"></div><div>Branch</div><div>:</div><div id="branch2"></div></div>
+<div class="frame">
+<div class="scroll"><table>
+<colgroup><col style="width:30px"><col style="width:215px"><col style="width:109px"><col style="width:122px"><col span="2" style="width:121px"><col span="2" style="width:122px"><col style="width:135px"><col style="width:135px"><col></colgroup>
+<thead><tr></tr></thead><tbody></tbody>
+<tfoot><tr><td colspan="9" id="asOn"></td><td id="totalValue"></td><td></td></tr></tfoot></table></div>
+</div>
+<footer><i style="left:1px">Year :</i><span style="left:38px">2025</span><span style="left:75px">|</span><i style="left:87px"><u>2026</u></i><span style="left:124px">|</span><span style="left:136px">2027</span><i style="left:190px"><u>main Branch :</u></i><span style="left:273px">VK</span><i style="left:299px"><u>User:</u></i><span id="user" style="left:335px"></span><span id="company"></span><span id="goto">Go To No: <input></span></footer>
+<script>
+const $=s=>document.querySelector(s);
+$("nav").innerHTML="Home,LiveRisk,HelpDesk,Common Report,MTF Report,Demat Report,Request,Contract,Trading,Brk/Rem,Collection,Accounts,Demat,CDSL,Logout".split(",").map(t=>`<a href="#">${t}</a>`).join("");
+$(".tabs").innerHTML=[["Smart",63],["Ledger",63],["KYC",63],["Trade",63],["To/Brk",63],["Risk",63],["Chq Info",134],["Position",63],["Margin",63],["Global",63],["Global Detail",134],["Stock",63],["CDSL Trans.",134],["CDSL Holding",134],["Retention",63],["MTF",63]].map(([t,w])=>`<span class="${t=="CDSL Holding"?"on":""}" style="width:${w}px">${t}</span>`).join("");
+const cols=["Sr","Scrip Name","ISIN","Free .","Pledge.","Pending.Dmt.","LockIn.","Total.","Price.","Value.","Ear Mark"];
+$("thead tr").innerHTML=cols.map(c=>`<th>${c}</th>`).join("");
+let table=[];
+fetch("data.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(({header:h,holdings})=>{
+  for(const k of ["client","from","to"]) $("#"+k).value=h[k];
+  for(const k of ["name","branch","family","group","boId","boName","company","user"]) $("#"+k).textContent=h[k];
+  $("#branch2").textContent=h.branch;
+  table=holdings.map((r,i)=>[i+1,r.scrip,r.isin,...[r.free,r.pledge,r.pendingDmt,r.lockIn,r.total].map(n=>n.toFixed(3)),r.price.toFixed(2),(r.total*r.price).toFixed(2),r.earMark]);
+  for(const row of table){const tr=$("tbody").insertRow();row.forEach(v=>tr.insertCell().textContent=v)}
+  const sum=holdings.reduce((s,r)=>s+Number((r.total*r.price).toFixed(2)),0);
+  $("#asOn").textContent="Holding Valuation As On "+h.valuationDate;
+  $("#totalValue").textContent=sum.toFixed(2);
+}).catch(e=>$("tbody").innerHTML=`<tr><td colspan="11">Could not load data.json (${e.message}). Run this folder through a local web server.</td></tr>`);
+$("#excel").onclick=()=>{
+  const csv=[cols,...table].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="holdings.csv";a.click();
+};
+</script></body></html>
